@@ -499,9 +499,9 @@
 
 <div id="artifactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
 
-  <div class="bg-charcoal border border-white/15 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+  <div class="bg-charcoal border border-white/15 rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl animate-fade-in">
 
-    <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian/60">
+    <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian">
       <span id="modalCategory" class="text-xs font-mono uppercase tracking-wider text-amberstudio">CATEGORY</span>
 
       <button type="button" id="closeArtifactModal" aria-label="Close modal" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10">
@@ -552,6 +552,10 @@
 // ======================================================
 // 1. ARTIFACT DATA
 // Replace the placeholders with your actual media links.
+// Google Drive video example (file must be shared "Anyone with the link"):
+//   mediaType: 'drive',
+//   driveId: 'PASTE_FILE_ID_HERE',        // the part between /d/ and /view
+//   link: 'https://drive.google.com/file/d/PASTE_FILE_ID_HERE/view?usp=sharing'
 // ======================================================
 
 const artifactsData = [
@@ -764,7 +768,7 @@ function renderArtifacts(filter = 'all') {
         : 'text-tealslate bg-tealslate/10 border-tealslate/25';
 
     const playBadge =
-      item.mediaType === 'youtube' || item.mediaType === 'archive' || item.mediaType === 'facebook'
+      item.mediaType === 'youtube' || item.mediaType === 'archive' || item.mediaType === 'facebook' || item.mediaType === 'drive'
         ? '<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-mono bg-black/75 text-white">▶ PLAY</span>'
         : '';
 
@@ -872,6 +876,17 @@ renderArtifacts('all');
 const artifactModal = document.getElementById('artifactModal');
 let lastModalTrigger = null;
 
+// Chooses the wording of the button at the bottom of the preview.
+function getLinkLabel(item) {
+  const url = item.link || '';
+  if (item.mediaType === 'drive' || url.includes('drive.google.com')) return 'Open on Google Drive ↗';
+  if (item.mediaType === 'youtube' || url.includes('youtu')) return 'Watch on YouTube ↗';
+  if (item.mediaType === 'facebook' || url.includes('facebook.com')) return 'Watch on Facebook ↗';
+  if (item.mediaType === 'archive' || url.includes('archive.org')) return 'Open on Internet Archive ↗';
+  if (item.mediaType === 'image') return 'Open Full Image ↗';
+  return 'Open Original Resource ↗';
+}
+
 function openArtifactModal(id) {
 
   const item = artifactsData.find(artifact => artifact.id === id);
@@ -903,7 +918,7 @@ function openArtifactModal(id) {
   document.getElementById('modalHint').textContent =
     (item.mediaType === 'facebook' && item.embed === false)
       ? 'This video plays on Facebook. Click the button above to watch it in a new tab.'
-      : 'Player not loading? Use “Open Original Resource” below.';
+      : 'Player not loading? Use the button below to open it directly.';
 
   // YOUTUBE EMBED PLAYER
 
@@ -920,6 +935,26 @@ function openArtifactModal(id) {
         frameborder="0"
         referrerpolicy="strict-origin-when-cross-origin"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    `;
+
+  }
+
+  // GOOGLE DRIVE EMBED PLAYER (set mediaType: 'drive' and driveId: 'FILE_ID')
+
+  else if (
+    item.mediaType === 'drive' &&
+    item.driveId
+  ) {
+
+    modalMedia.innerHTML = `
+      <iframe
+        src="https://drive.google.com/file/d/${encodeURIComponent(item.driveId)}/preview"
+        title="${item.title}"
+        class="w-full h-full"
+        frameborder="0"
+        allow="autoplay; fullscreen"
         allowfullscreen>
       </iframe>
     `;
@@ -1018,7 +1053,7 @@ function openArtifactModal(id) {
   modalLink.href = validLink ? item.link : '#';
 
   modalLink.textContent = validLink
-    ? 'Open Original Resource ↗'
+    ? getLinkLabel(item)
     : 'Resource Link Not Added';
 
   modalLink.classList.toggle('opacity-50', !validLink);
