@@ -521,7 +521,7 @@
         <img src="https://placehold.co/1280x720/13171d/f59e0b?text=Artifact+Preview" alt="Artifact preview" class="w-full h-full object-contain">
       </div>
 
-      <p class="text-[11px] font-mono text-gray-500 -mt-2">Player not loading? Use “Open Original Resource” below.</p>
+      <p id="modalHint" class="text-[11px] font-mono text-gray-500 -mt-2">Player not loading? Use “Open Original Resource” below.</p>
 
       <div>
         <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white"></h3>
@@ -631,6 +631,7 @@ const artifactsData = [
     description: 'Music Video Type Short Film. Contribution to the production: Writer, Co-director and editor.',
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
     mediaType: 'facebook',
+    embed: false,
     link: 'https://www.facebook.com/watch/?v=1141977740927100',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=When+Scars+Become+Art'
   },
@@ -644,6 +645,7 @@ const artifactsData = [
     description: 'Highlights of the MSUN Palakasan 2025. Contribution to the production: Videographer and editor.',
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
     mediaType: 'facebook',
+    embed: false,
     link: 'https://www.facebook.com/watch/?v=1561439141768990',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=Palakasan+2025+Highlight'
   },
@@ -657,6 +659,7 @@ const artifactsData = [
     description: "TME's Halloween special video. Contribution to the production: Director, Videographer and Editor.",
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
     mediaType: 'facebook',
+    embed: false,
     link: 'https://www.facebook.com/watch/?v=2229923377483008',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=Kasinati+sa+Gabie'
   },
@@ -670,6 +673,7 @@ const artifactsData = [
     description: 'Highlights of the MSUN Palakasan 2026. Contribution to the production: Videographer and editor.',
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
     mediaType: 'facebook',
+    embed: false,
     link: 'https://www.facebook.com/watch/?v=1278851038163041',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=Palakasan+2026+Highlight'
   },
@@ -683,6 +687,7 @@ const artifactsData = [
     description: 'News coverage of MSUN Palakasan 2026 awarding ceremony. Contribution to the production: Videographer and editor.',
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
     mediaType: 'facebook',
+    embed: false,
     link: 'https://www.facebook.com/watch/?v=29984986277786395',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=Palakasan+2026+Awarding'
   },
@@ -899,6 +904,11 @@ function openArtifactModal(id) {
 
   const modalMedia = document.getElementById('modalMedia');
 
+  document.getElementById('modalHint').textContent =
+    (item.mediaType === 'facebook' && item.embed === false)
+      ? 'This video plays on Facebook. Click the button above to watch it in a new tab.'
+      : 'Player not loading? Use “Open Original Resource” below.';
+
   // YOUTUBE EMBED PLAYER
 
   if (
@@ -940,7 +950,30 @@ function openArtifactModal(id) {
 
   }
 
-  // FACEBOOK VIDEO EMBED PLAYER
+  // FACEBOOK VIDEO THAT CANNOT BE EMBEDDED: THUMBNAIL + WATCH BUTTON
+
+  else if (
+    item.mediaType === 'facebook' &&
+    item.embed === false &&
+    item.link &&
+    item.link !== '#'
+  ) {
+
+    modalMedia.innerHTML = `
+      <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="relative block w-full h-full group">
+        <img
+          src="${item.image}"
+          alt="${item.title}"
+          class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+        <span class="absolute inset-0 flex items-center justify-center">
+          <span class="px-5 py-3 rounded-xl bg-amberstudio text-obsidian font-semibold text-sm shadow-lg">▶ Watch on Facebook ↗</span>
+        </span>
+      </a>
+    `;
+
+  }
+
+  // FACEBOOK VIDEO EMBED PLAYER (only if embed is not set to false)
 
   else if (
     item.mediaType === 'facebook' &&
