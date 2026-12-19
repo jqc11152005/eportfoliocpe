@@ -334,7 +334,7 @@
 
     <div id="filterTabs" class="flex flex-wrap gap-2" aria-label="Filter artifacts">
 
-      <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amberstudio text-obsidian transition-all">All (12)</button>
+      <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amberstudio text-obsidian transition-all">All (16)</button>
 
       <button type="button" data-filter="films" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Short Films (4)</button>
 
@@ -343,6 +343,8 @@
       <button type="button" data-filter="teaching" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Demo Teaching</button>
 
       <button type="button" data-filter="learning" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Learning Material</button>
+
+      <button type="button" data-filter="projects" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Other Projects (3)</button>
 
       <button type="button" data-filter="certificates" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Certificate</button>
     </div>
@@ -613,10 +615,10 @@ const artifactsData = [
     date: '2026',
     description: 'A fisherman begins to notice changes in his daily catch, raising questions about the waters that have sustained his family for generations. As an unexpected discovery unfolds, he and his family are confronted with a reality they had never noticed before.',
     objective: 'Creative work demonstrating visual storytelling, planning, production, and post-production skills.',
-    mediaType: 'archive',
-    archiveId: 'REPLACE_WITH_ARCHIVE_IDENTIFIER_4',
-    image: 'https://placehold.co/800x450/13171d/f59e0b?text=Anod',
-    link: '#'
+    mediaType: 'youtube',
+    youtubeId: '98htmXf41H4',
+    image: 'https://img.youtube.com/vi/98htmXf41H4/hqdefault.jpg',
+    link: 'https://youtu.be/98htmXf41H4'
   },
 
   // FIVE TME PUBLICATION VIDEOS — FACEBOOK
@@ -719,10 +721,73 @@ const artifactsData = [
     date: '2026',
     description: 'It tackles the learning diversity and differences of students in a classroom. It focuses on the main key points of child with different learning needs, disability and handicap.',
     objective: 'Present course-related information through an audio-visual learning resource.',
-    mediaType: 'archive',
-    archiveId: 'REPLACE_WITH_PODCAST_ARCHIVE_IDENTIFIER',
-    image: 'https://placehold.co/800x450/13171d/38bdf8?text=CPE+104+Podcast',
-    link: '#'
+    mediaType: 'youtube',
+    youtubeId: 'plzIWWIdSc0',
+    image: 'https://img.youtube.com/vi/plzIWWIdSc0/hqdefault.jpg',
+    link: 'https://youtu.be/plzIWWIdSc0'
+  },
+
+  // LEARNING MATERIAL — MUSEO DE FILIPINO
+
+  {
+    id: 'learning-2',
+    category: 'learning',
+    categoryLabel: 'Learning Material',
+    title: 'Museo de Filipino',
+    course: 'GEC 105 • Readings in Philippine History',
+    date: '2024',
+    description: 'A video where I portray Jose Rizal for our GEC 105 class, bringing a key figure of Philippine history to life through performance and video production.',
+    objective: 'Present historical content through a creative, engaging video that helps learners connect with a historical figure.',
+    mediaType: 'youtube',
+    youtubeId: 'F5zUHiyeyd4',
+    image: 'https://img.youtube.com/vi/F5zUHiyeyd4/hqdefault.jpg',
+    link: 'https://youtube.com/shorts/F5zUHiyeyd4'
+  },
+
+  // OTHER PROJECTS — MUSIC VIDEO, AUTOMOTIVES, TUTORIAL
+
+  {
+    id: 'project-1',
+    category: 'projects',
+    categoryLabel: 'Music Video',
+    title: 'Sa ICI — Music Video',
+    course: 'Media and Information Literacy • Senior High School',
+    date: '2024',
+    description: 'A music video I produced as my project for Media and Information Literacy during senior high school.',
+    objective: 'Show an early application of video production and media literacy skills through a creative school project.',
+    mediaType: 'youtube',
+    youtubeId: 'V_pbfuci6gQ',
+    image: 'https://img.youtube.com/vi/V_pbfuci6gQ/hqdefault.jpg',
+    link: 'https://youtu.be/V_pbfuci6gQ'
+  },
+  {
+    id: 'project-2',
+    category: 'projects',
+    categoryLabel: 'Automotives',
+    title: 'Motorcycle Exhaust: Baffle and Silencer Test',
+    course: 'Automotives • Honda XRM 125',
+    date: '',
+    description: 'A sound comparison of four exhaust setups on my Honda XRM 125, from a fully open pipe to a combined baffle and silencer.',
+    descriptionHtml: 'In this video, I install a perforated tube baffle into my aftermarket Akrapovic-style slip-on muffler on my Honda XRM 125 and compare different exhaust setups. I test the sound in four configurations: a fully open pipe (no silencer and no baffle), with the removable tip silencer installed, with the baffle inserted, and with the baffle and silencer combined. The goal is to observe how each setup affects sound level, tone, and overall exhaust behavior.<br><br>An open exhaust lets gases flow out more freely, usually giving a louder, deeper tone with less restriction. A baffle adds internal flow resistance that lowers the sound output while keeping some of the deeper exhaust character, and adding the silencer reduces the noise even further. The result is a setup that is more comfortable for daily riding and less likely to disturb neighbors or attract attention at checkpoints.<br><br>Stock exhaust systems are still the most effective for noise control, balanced airflow restriction, and fuel efficiency. Still, a baffle and silencer combination can bring an aftermarket exhaust closer to those qualities while keeping the lighter weight and look of a slip-on muffler.',
+    objective: 'Show hands-on technical experimentation: testing different setups, comparing results, and explaining how exhaust design affects sound and airflow.',
+    mediaType: 'youtube',
+    youtubeId: 'dJ08EQ_UayA',
+    image: 'https://img.youtube.com/vi/dJ08EQ_UayA/hqdefault.jpg',
+    link: 'https://youtu.be/dJ08EQ_UayA'
+  },
+  {
+    id: 'project-3',
+    category: 'projects',
+    categoryLabel: 'Tutorial',
+    title: 'Burning a DVD Disc Tutorial',
+    course: 'How-To Tutorial',
+    date: '',
+    description: 'A step-by-step tutorial on how to burn videos onto a DVD disc.',
+    objective: 'Show the ability to explain a technical process clearly through an instructional video, a skill useful for teaching digital tools.',
+    mediaType: 'youtube',
+    youtubeId: 'yJKCDK5oPXE',
+    image: 'https://img.youtube.com/vi/yJKCDK5oPXE/hqdefault.jpg',
+    link: 'https://youtu.be/yJKCDK5oPXE'
   },
 
   // CERTIFICATE
@@ -802,7 +867,7 @@ function renderArtifacts(filter = 'all') {
 
           <div>
             <div class="text-[11px] font-mono text-gray-400 mb-1.5">
-              ${item.course} • ${item.date}
+              ${item.course}${item.date ? ' • ' + item.date : ''}
             </div>
 
             <h3 class="text-base font-bold text-white leading-snug">
@@ -901,7 +966,7 @@ function openArtifactModal(id) {
   document.getElementById('modalTitle').textContent = item.title;
 
   document.getElementById('modalCourse').textContent =
-    `${item.course} • ${item.date}`;
+    item.date ? `${item.course} • ${item.date}` : item.course;
 
   const modalDescription = document.getElementById('modalDescription');
   if (item.descriptionHtml) {
