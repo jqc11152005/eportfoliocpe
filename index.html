@@ -334,9 +334,9 @@
 
     <div id="filterTabs" class="flex flex-wrap gap-2" aria-label="Filter artifacts">
 
-      <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amberstudio text-obsidian transition-all">All (16)</button>
+      <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amberstudio text-obsidian transition-all">All (19)</button>
 
-      <button type="button" data-filter="films" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Short Films (4)</button>
+      <button type="button" data-filter="films" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Short Films (5)</button>
 
       <button type="button" data-filter="tme" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">TME Videos (5)</button>
 
@@ -344,7 +344,7 @@
 
       <button type="button" data-filter="learning" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Learning Material</button>
 
-      <button type="button" data-filter="projects" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Other Projects (3)</button>
+      <button type="button" data-filter="projects" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Other Projects (5)</button>
 
       <button type="button" data-filter="certificates" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal border border-white/10 text-gray-300 hover:text-white transition-all">Certificate</button>
     </div>
@@ -562,13 +562,27 @@
 
 const artifactsData = [
 
-  // FOUR SHORT FILMS
+  // FIVE SHORT FILMS (CHRONOLOGICAL)
 
+  {
+    id: 'film-0',
+    category: 'films',
+    categoryLabel: 'Short Film',
+    title: 'Short Film 01 — Sa Pula, Sa Puti',
+    course: 'Role: Writer, Director, Cinematographer & Editor',
+    date: '2023',
+    description: 'Kulas, a devoted sabungero (cockfighter), keeps asking his partner Siling for money to bet on the fights. Unknown to him, Siling secretly places her own taya (bets) so that she wins whenever he loses, and the other way around. But when Kulas is attacked in the middle of a cockfight, he survives and flees into the woods with the culprits close behind. The film ends with a “to be continued,” leaving his fate unknown.',
+    objective: 'Creative work demonstrating visual storytelling, planning, production, and post-production skills.',
+    mediaType: 'youtube',
+    youtubeId: '4_SvsfuHkP0',
+    image: 'https://img.youtube.com/vi/4_SvsfuHkP0/hqdefault.jpg',
+    link: 'https://www.youtube.com/watch?v=4_SvsfuHkP0&t=9s'
+  },
   {
     id: 'film-1',
     category: 'films',
     categoryLabel: 'Short Film',
-    title: 'Short Film 01 — Tulay ng Pag-asa',
+    title: 'Short Film 02 — Tulay ng Pag-asa',
     course: 'Role: Writer, Director, Cinematographer & Editor',
     date: '2024',
     description: 'A young woman navigates the overwhelming challenges of academic failure, emotional struggles, and bullying, all taking a toll on her mental health. As she reaches her breaking point, an unexpected encounter offers her a lifeline. Will she find the strength to rise above her hardships and rediscover hope?',
@@ -582,7 +596,7 @@ const artifactsData = [
     id: 'film-2',
     category: 'films',
     categoryLabel: 'Short Film',
-    title: 'Short Film 02 — Paglabag',
+    title: 'Short Film 03 — Paglabag',
     course: 'Role: Writer, Director, Cinematographer & Editor',
     date: '2024',
     description: "A group of teenagers ventures into the woods and beach for a day of fun, carelessly ignoring warnings to respect nature. As their reckless actions escalate, they unknowingly set the stage for horrifying consequences lurking deep within the forest. A chilling tale of nature's vengeance unfolds.",
@@ -596,9 +610,9 @@ const artifactsData = [
     id: 'film-3',
     category: 'films',
     categoryLabel: 'Short Film',
-    title: 'Short Film 03 — Pagpanalipod',
+    title: 'Short Film 04 — Pagpanalipod',
     course: 'Role: Writer, Director, Cinematographer & Editor',
-    date: '2026',
+    date: '2025',
     description: 'Castor thought that his return home to Lubilan was simply a return trip. But he discovers that his community is under threat from powerful politicians and businessmen who are exploiting the land of its citizens. Confronted between personal survival or fighting for good, he discovers that defending the land is no longer just a matter of morals—but a matter of life.',
     objective: 'Creative work demonstrating visual storytelling, planning, production, and post-production skills.',
     mediaType: 'youtube',
@@ -610,7 +624,7 @@ const artifactsData = [
     id: 'film-4',
     category: 'films',
     categoryLabel: 'Short Film',
-    title: 'Short Film 04 — Anod',
+    title: 'Short Film 05 — Anod',
     course: 'Role: Writer, Director, Cinematographer & Editor',
     date: '2026',
     description: 'A fisherman begins to notice changes in his daily catch, raising questions about the waters that have sustained his family for generations. As an unexpected discovery unfolds, he and his family are confronted with a reality they had never noticed before.',
@@ -621,7 +635,7 @@ const artifactsData = [
     link: 'https://youtu.be/98htmXf41H4'
   },
 
-  // FIVE TME PUBLICATION VIDEOS — FACEBOOK
+  // FIVE TME PUBLICATION VIDEOS — GOOGLE DRIVE
 
   {
     id: 'tme-1',
@@ -632,9 +646,9 @@ const artifactsData = [
     date: '2024',
     description: 'Music Video Type Short Film. Contribution to the production: Writer, Co-director and editor.',
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
-    mediaType: 'facebook',
-    embed: false,
-    link: 'https://www.facebook.com/watch/?v=1141977740927100',
+    mediaType: 'drive',
+    driveId: '1kW-GrJ_sGJtFCi4vQf-XhrOUwhiLmI9z',
+    link: 'https://drive.google.com/file/d/1kW-GrJ_sGJtFCi4vQf-XhrOUwhiLmI9z/view?usp=sharing',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=When+Scars+Become+Art'
   },
   {
@@ -646,23 +660,23 @@ const artifactsData = [
     date: '2025',
     description: 'Highlights of the MSUN Palakasan 2025. Contribution to the production: Videographer and editor.',
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
-    mediaType: 'facebook',
-    embed: false,
-    link: 'https://www.facebook.com/watch/?v=1561439141768990',
+    mediaType: 'drive',
+    driveId: '1CWhIW2PvzQyIg20uiCXS4AjWxe3CHx_n',
+    link: 'https://drive.google.com/file/d/1CWhIW2PvzQyIg20uiCXS4AjWxe3CHx_n/view?usp=sharing',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=Palakasan+2025+Highlight'
   },
   {
     id: 'tme-3',
     category: 'tme',
     categoryLabel: 'TME Publication Video',
-    title: 'Kasinati sa Gabie: White Lady sa Function House',
+    title: 'Kasinati sa Gabie: Ang Tagabantay sa MESC',
     course: 'The Marine Echo • Director, Videographer & Editor',
     date: '2025',
     description: "TME's Halloween special video. Contribution to the production: Director, Videographer and Editor.",
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
     mediaType: 'drive',
-    driveId: '1TXIfpTYwUEz7gEvZyj1RLnXQtK_rdyUt',
-    link: 'https://drive.google.com/file/d/1TXIfpTYwUEz7gEvZyj1RLnXQtK_rdyUt/view?usp=drive_link',
+    driveId: '1seS-qRk-wa3empZZ6_R4znh1Rdr_Wqm4',
+    link: 'https://drive.google.com/file/d/1seS-qRk-wa3empZZ6_R4znh1Rdr_Wqm4/view?usp=sharing',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=Kasinati+sa+Gabie'
   },
   {
@@ -674,9 +688,9 @@ const artifactsData = [
     date: '2026',
     description: 'Highlights of the MSUN Palakasan 2026. Contribution to the production: Videographer and editor.',
     objective: 'Evidence of practical media production, communication, and digital publication experience.',
-    mediaType: 'facebook',
-    embed: false,
-    link: 'https://www.facebook.com/watch/?v=1278851038163041',
+    mediaType: 'drive',
+    driveId: '1bvMjStRvAVpa4WVUMhvcIlI8mhUP7HiM',
+    link: 'https://drive.google.com/file/d/1bvMjStRvAVpa4WVUMhvcIlI8mhUP7HiM/view?usp=sharing',
     image: 'https://placehold.co/800x450/13171d/38bdf8?text=Palakasan+2026+Highlight'
   },
   {
@@ -738,13 +752,13 @@ const artifactsData = [
     date: '2024',
     description: 'A video where I portray Jose Rizal for our GEC 105 class, bringing a key figure of Philippine history to life through performance and video production.',
     objective: 'Present historical content through a creative, engaging video that helps learners connect with a historical figure.',
-    mediaType: 'youtube',
-    youtubeId: 'F5zUHiyeyd4',
-    image: 'https://img.youtube.com/vi/F5zUHiyeyd4/hqdefault.jpg',
-    link: 'https://youtube.com/shorts/F5zUHiyeyd4'
+    mediaType: 'drive',
+    driveId: '1Fqj2YtRY5K1_V07nI0EaEkgrtGKTGS88',
+    image: 'https://placehold.co/800x450/13171d/38bdf8?text=Museo+de+Filipino',
+    link: 'https://drive.google.com/file/d/1Fqj2YtRY5K1_V07nI0EaEkgrtGKTGS88/view?usp=sharing'
   },
 
-  // OTHER PROJECTS — MUSIC VIDEO, AUTOMOTIVES, TUTORIAL
+  // OTHER PROJECTS — MUSIC VIDEO, COMPETITION, DOCUMENTARY, AUTOMOTIVES, TUTORIAL
 
   {
     id: 'project-1',
@@ -759,6 +773,34 @@ const artifactsData = [
     youtubeId: 'V_pbfuci6gQ',
     image: 'https://img.youtube.com/vi/V_pbfuci6gQ/hqdefault.jpg',
     link: 'https://youtu.be/V_pbfuci6gQ'
+  },
+  {
+    id: 'project-5',
+    category: 'projects',
+    categoryLabel: 'Competition Entry',
+    title: 'CESS Days SDE Competition Entry',
+    course: 'CESS Days • Event Highlight Coverage',
+    date: '2025',
+    description: 'My winning SDE entry for the CESS Days event highlight coverage.',
+    objective: 'Show video production skills in a competitive setting through an event highlight that earned a winning result.',
+    mediaType: 'drive',
+    driveId: '1A9R02CLmfglID78afcoE9Cy7PnuWocgy',
+    image: 'https://placehold.co/800x450/13171d/38bdf8?text=CESS+Days+SDE+Entry',
+    link: 'https://drive.google.com/file/d/1A9R02CLmfglID78afcoE9Cy7PnuWocgy/view?usp=sharing'
+  },
+  {
+    id: 'project-4',
+    category: 'projects',
+    categoryLabel: 'Documentary',
+    title: 'MSUN Campventure',
+    course: 'Personal Documentary • P.E. Camping Activity',
+    date: '2026',
+    description: 'A personal documentary of the P.E. camping activity of the SCI-3B block and other students, highlighting memories that last.',
+    objective: 'Show documentary storytelling and editing skills by capturing a shared school experience in a retro-style edit.',
+    mediaType: 'drive',
+    driveId: '11M6Y-YdU1N3ZCqmFGNoaOyYunn4ll0j8',
+    image: 'https://placehold.co/800x450/13171d/f59e0b?text=MSUN+Campventure',
+    link: 'https://drive.google.com/file/d/11M6Y-YdU1N3ZCqmFGNoaOyYunn4ll0j8/view?usp=sharing'
   },
   {
     id: 'project-2',
@@ -800,7 +842,7 @@ const artifactsData = [
     course: 'Certificate • Shortfilm / Documentary Category',
     date: '2026',
     description: 'Certificate earned by securing as runner-up in the Microvoices PH Shortfilm/Documentary category for the film titled Anod.',
-    descriptionHtml: 'Certificate earned by securing as runner-up in the Microvoices PH Shortfilm/Documentary category. The film titled <a href="#artifacts" onclick="openArtifactModal(\'film-4\'); return false;" class="text-amberstudio underline hover:text-amber-300 font-medium">Anod (Short Film 04)</a>.',
+    descriptionHtml: 'Certificate earned by securing as runner-up in the Microvoices PH Shortfilm/Documentary category. The film titled <a href="#artifacts" onclick="openArtifactModal(\'film-4\'); return false;" class="text-amberstudio underline hover:text-amber-300 font-medium">Anod (Short Film 05)</a>.',
     objective: 'Document participation in a relevant professional learning activity.',
     mediaType: 'image',
     image: 'CERT.jpg',
