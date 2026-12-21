@@ -128,15 +128,18 @@
 
       <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-3 px-1">
         <span>Introduction</span>
-        <span class="text-tealslate">1080P • 24FPS</span>
+        <span class="text-tealslate">1080p • 25fps</span>
       </div>
 
       <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-obsidian border border-white/10">
-        <!-- Add your introduction video URL here -->
-        <video id="introVideo" controls preload="none" class="w-full h-full object-cover" poster="https://placehold.co/1280x720/13171d/f59e0b?text=Introduction+Video+Preview">
-          <source src="REPLACE_WITH_INTRO_VIDEO_URL.mp4" type="video/mp4">
-          Your browser does not support HTML5 video.
-        </video>
+        <iframe
+          id="introVideo"
+          src="https://drive.google.com/file/d/1Y9HczV5vA7wq3HfxDexIknLaIe1DcV39/preview"
+          title="Introduction video: Why is it essential to integrate technology into education?"
+          class="w-full h-full"
+          frameborder="0"
+          allow="autoplay; fullscreen"
+          allowfullscreen></iframe>
       </div>
 
       <div class="mt-3 px-1 text-xs text-gray-400">
